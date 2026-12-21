@@ -11,7 +11,7 @@ namespace Soenneker.Blazor.MockJsRuntime;
 public sealed class MockJsRuntime : IMockJsRuntime
 {
     private static readonly object _nullResult = new();
-    private readonly ConcurrentDictionary<string, object> _mockedResults = new();
+    private readonly ConcurrentDictionary<string, object> _mockedResults = new(concurrencyLevel: 4, capacity: 31);
 
     public void SetupMockResult<T>(string identifier, T result)
     {
